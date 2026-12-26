@@ -25,7 +25,12 @@ A professional, high-end, and visually engaging single-page website built for a 
 - `script.js`: The JavaScript file handling the Intersection Observer (for scroll animations) and the custom typewriter effects.
 - Assets:
   - `background.mp4`: The looping video background.
-  - `driver.jpg`: The profile photo of the driver.
+  - `driver.png`: The profile photo of the driver (PNG format matching its file contents).
+  - `innova.jpg`: Photo of the Toyota Innova Hycross.
+- Security Configurations:
+  - `_headers`: HTTP security headers for Netlify and Cloudflare Pages.
+  - `.htaccess`: HTTPS redirect, directory-listing block, and HTTP security headers for Apache/cPanel.
+  - `vercel.json`: HTTP security headers for Vercel.
 
 ## Setup & Deployment
 
@@ -40,7 +45,17 @@ Since this is a static website, no build process or dependencies are required.
 
 - **Colors:** The primary colors are defined as CSS variables at the top of `style.css` (`--gold`, `--glass-bg`, etc.). You can easily change these to match your brand.
 - **Text & Details:** Open `index.html` to update the contact details, name, and descriptions.
-- **Media:** Replace `background.mp4` and `driver.jpg` with your own assets. Make sure to keep the filenames the same or update the references in the HTML file.
+- **Media:** Replace `background.mp4`, `driver.png`, and `innova.jpg` with your own assets. Make sure to keep the filenames and actual file formats matching the references in `index.html`.
+
+## Security Notes
+
+This site includes strict client-side protections in `index.html` (strict `Content-Security-Policy` without `'unsafe-inline'`, `referrer` policy, and `rel="noopener noreferrer"` on external links) and ready-to-use HTTP security headers for static hosts (`_headers`, `.htaccess`, `vercel.json`).
+
+If you host on **GitHub Pages** with your custom domain (`pvtravel.in`):
+1. In your GitHub repo **Settings → Pages**, enable **Enforce HTTPS**.
+2. Because GitHub Pages does not allow custom HTTP response headers natively, place **Cloudflare** (free tier) in front of `pvtravel.in` and add a **Response Header Transform Rule** with the headers from `_headers` (especially `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, and `frame-ancestors 'none'` in CSP).
+3. Enable **SSL/TLS → Full (strict)** and **Always Use HTTPS** in Cloudflare.
+4. Once all subdomains are confirmed HTTPS-only, you may optionally add `preload` to HSTS and submit `pvtravel.in` at `https://hstspreload.org`.
 
 ## License
 

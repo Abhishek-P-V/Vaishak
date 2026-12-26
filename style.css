@@ -127,6 +127,15 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
+.logo-partner {
+    font-size: 1.0rem;
+    margin-top: 4px;
+}
+
+.logo-partner-name {
+    font-weight: 800;
+}
+
 nav ul {
     display: flex;
     list-style: none;
@@ -595,6 +604,18 @@ nav a:hover {
     font-size: 1.5rem;
 }
 
+.detail-address {
+    font-size: 1rem;
+    text-align: right;
+}
+
+.typing-subtitle {
+    min-height: 2em;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
 /* Footer */
 footer {
     text-align: center;
@@ -775,6 +796,9 @@ footer {
         align-items: flex-start;
         gap: 0.35rem;
     }
+    .detail-address {
+        text-align: left;
+    }
     .marquee-content span {
         font-size: 0.95rem;
         margin: 0 1rem;
@@ -792,3 +816,4 @@ footer {
     from, to { border-color: transparent }
     50% { border-color: var(--gold); }
 }
+
