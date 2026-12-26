@@ -213,13 +213,11 @@ nav a:hover {
 
 /* Hero Section */
 .hero {
-    min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: 0 5%;
+    padding: 2rem 5% 5rem;
     position: relative;
     overflow: hidden;
-    padding-top: 80px;
     justify-content: center;
     text-align: center;
 }
@@ -703,7 +701,7 @@ footer {
     .hero {
         flex-direction: column;
         text-align: center;
-        padding-top: 120px;
+        padding: 2rem 5% 4rem;
     }
     
     .hero-content {
